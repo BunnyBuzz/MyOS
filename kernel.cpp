@@ -9,7 +9,7 @@ private:
     int height;   
     int col;
     int row;    
-gggggggg
+
 public:
     void init() {
         vga = (volatile char*)VGA_ADDRESS;
