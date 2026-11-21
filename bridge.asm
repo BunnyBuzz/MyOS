@@ -1,5 +1,7 @@
 [bits 32]
-[extern _kmain]    ; استدعاء دالة C (مع الشرطة السفلية الخاصة بـ Windows GCC)
+[global _start]
+[extern kmain]    ; استدعاء دالة C (مع الشرطة السفلية الخاصة بـ Windows GCC)
 
-call _kmain        ; القفز إلى كود C
+_start:
+call kmain        ; القفز إلى كود C
 jmp $              ; حلقة توقف إذا انتهت الدالة
