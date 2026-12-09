@@ -1,3 +1,6 @@
+
+#include "../cpu/IDT.h"
+
 #define VGA_ADDRESS 0xB8000
 #define SCREEN_WIDTH 80
 #define SCREEN_HEIGHT 25
@@ -124,7 +127,10 @@ int strcmp(const char* a, const char* b) {
 }
 
 void kmain(void) {
+
     screen_clear();
+    idt_init();
+    screen_print("Before IDT\n", 0x0A);
 
     screen_print("=========================================\n", 0x0B);
     screen_print("        Welcome to My 32-bit OS!         \n", 0x0A);
